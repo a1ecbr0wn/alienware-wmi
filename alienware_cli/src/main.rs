@@ -181,19 +181,15 @@ fn parse_rgb_string(input: &str) -> (u8, u8, u8) {
             static RE: OnceLock<Regex> = OnceLock::new();
             let re = RE.get_or_init(|| Regex::new(r"(\d+) (\d+) (\d+)").unwrap());
             match re.captures(input.as_str()) {
-                Some(caps) => {
-                    if caps.len() == 4 {
-                        let red = &caps[1];
-                        let green = &caps[2];
-                        let blue = &caps[3];
-                        (
-                            red.parse::<u8>().unwrap(),
-                            green.parse::<u8>().unwrap(),
-                            blue.parse::<u8>().unwrap(),
-                        )
-                    } else {
-                        (0u8, 0u8, 15u8) // setting blue as the default
-                    }
+                Some(caps) if caps.len() == 4 => {
+                    let red = &caps[1];
+                    let green = &caps[2];
+                    let blue = &caps[3];
+                    (
+                        red.parse::<u8>().unwrap(),
+                        green.parse::<u8>().unwrap(),
+                        blue.parse::<u8>().unwrap(),
+                    )
                 }
                 _ => (0u8, 0u8, 15u8), // setting blue as the default
             }
